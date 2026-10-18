@@ -1,0 +1,28 @@
+2026-10-16 14:13:05,881 INFO    window 2026-10-08 00:00:00 .. 2026-10-09 00:00:00: 11163 rows
+2026-10-16 14:13:06,710 INFO      upserted 11163 rows (954 affected)
+2026-10-16 14:13:06,722 INFO    window 2026-10-08 00:00:00 .. 2026-10-09 00:00:00 committed (11163 rows; 1 windows, 11163 rows this run)
+2026-10-16 14:13:12,308 INFO    window 2026-10-09 00:00:00 .. 2026-10-10 00:00:00: 11232 rows
+2026-10-16 14:13:13,179 INFO      upserted 11232 rows (1111 affected)
+2026-10-16 14:13:13,200 INFO    window 2026-10-09 00:00:00 .. 2026-10-10 00:00:00 committed (11232 rows; 2 windows, 22395 rows this run)
+2026-10-16 14:13:16,669 INFO    window 2026-10-10 00:00:00 .. 2026-10-11 00:00:00: 10048 rows
+2026-10-16 14:13:17,492 INFO      upserted 10048 rows (959 affected)
+2026-10-16 14:13:17,497 INFO    window 2026-10-10 00:00:00 .. 2026-10-11 00:00:00 committed (10048 rows; 3 windows, 32443 rows this run)
+2026-10-16 14:13:25,883 INFO    window 2026-10-11 00:00:00 .. 2026-10-12 00:00:00: 7979 rows
+2026-10-16 14:13:26,570 INFO      upserted 7979 rows (735 affected)
+2026-10-16 14:13:26,582 INFO    window 2026-10-11 00:00:00 .. 2026-10-12 00:00:00 committed (7979 rows; 4 windows, 40422 rows this run)
+2026-10-16 14:13:31,599 INFO    window 2026-10-12 00:00:00 .. 2026-10-13 00:00:00: 9759 rows
+2026-10-16 14:13:32,396 INFO      upserted 9759 rows (1404 affected)
+2026-10-16 14:13:32,407 INFO    window 2026-10-12 00:00:00 .. 2026-10-13 00:00:00 committed (9759 rows; 5 windows, 50181 rows this run)
+2026-10-16 14:13:38,629 INFO    window 2026-10-13 00:00:00 .. 2026-10-14 00:00:00: 11494 rows
+2026-10-16 14:13:39,583 INFO      upserted 11494 rows (3529 affected)
+2026-10-16 14:13:39,596 INFO    window 2026-10-13 00:00:00 .. 2026-10-14 00:00:00 committed (11494 rows; 6 windows, 61675 rows this run)
+2026-10-16 14:13:46,256 INFO    window 2026-10-14 00:00:00 .. 2026-10-15 00:00:00: 11163 rows
+2026-10-16 14:13:47,338 INFO      upserted 11163 rows (11065 affected)
+2026-10-16 14:13:47,349 INFO    window 2026-10-14 00:00:00 .. 2026-10-15 00:00:00 committed (11163 rows; 7 windows, 72838 rows this run)
+2026-10-16 14:13:47,994 INFO    window 2026-10-15 00:00:00 .. 2026-10-16 00:00:00: 447 rows
+2026-10-16 14:13:48,077 INFO      upserted 447 rows (447 affected)
+2026-10-16 14:13:48,088 INFO    window 2026-10-15 00:00:00 .. 2026-10-16 00:00:00 committed (447 rows; 8 windows, 73285 rows this run)
+2026-10-16 14:13:48,443 INFO    window 2026-10-16 00:00:00 .. 2026-10-17 00:00:00: 0 rows
+2026-10-16 14:13:48,462 INFO    window 2026-10-16 00:00:00 .. 2026-10-17 00:00:00 committed (0 rows; 9 windows, 73285 rows this run)
+2026-10-16 14:13:48,462 INFO    sweep complete: 9 window(s), 73285 rows processed
+2026-10-16 14:13:48,467 INFO    Sweep took 46.7 s
