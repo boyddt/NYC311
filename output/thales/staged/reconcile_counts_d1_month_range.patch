@@ -1,0 +1,55 @@
+--- a/output/thales/reconcile_counts.py	2026-09-06 19:47:20.000000000 -0400
++++ b/output/thales/reconcile_counts.py	2026-11-19 00:03:28.529437500 -0500
+@@ -10,7 +10,7 @@
+ while the comparison runs. A drift that grows with recency, or that persists
+ across repeated checks, is not drift.
+ 
+-    python reconcile_counts.py                     # by year, then 2026 by month
++    python reconcile_counts.py                     # by year, then this year by month
+     python reconcile_counts.py --by month --from 2026-01 --to 2026-10
+     python reconcile_counts.py --by day --from 2026-08-01 --to 2026-09-08
+ 
+@@ -27,7 +27,7 @@
+ import urllib.error
+ import urllib.parse
+ import urllib.request
+-from datetime import datetime
++from datetime import date, datetime
+ from pathlib import Path
+ 
+ import pymysql
+@@ -51,6 +51,24 @@
+     """The comparison could not be completed."""
+ 
+ 
++def default_month_window(today: date) -> tuple[str, str]:
++    """Return the (low, high) ISO dates for the default monthly pass.
++
++    low is January 1 of today's year, inclusive. high is the first day of the
++    month after today's month, exclusive, so the current month is included.
++    These match the `>=` / `<` bounds that api_counts and db_counts apply.
++    In December, high rolls over to January 1 of the next year.
++    """
++    # A hardcoded end date stops the guard seeing any month after it. Deriving
++    # both bounds from the run date keeps the monthly view current without an edit.
++    low = date(today.year, 1, 1)
++    if today.month == 12:
++        high = date(today.year + 1, 1, 1)
++    else:
++        high = date(today.year, today.month + 1, 1)
++    return low.isoformat(), high.isoformat()
++
++
+ def fetch(params: dict[str, str], token: str | None) -> list[dict]:
+     """GET one aggregate from Socrata, retrying transient network failures.
+ 
+@@ -166,7 +184,8 @@
+         if args.by:
+             passes = [(args.by, args.low, args.high)]
+         else:                       # the default view: years, then this year's months
+-            passes = [("year", None, None), ("month", "2026-01-01", "2026-10-01")]
++            month_low, month_high = default_month_window(date.today())
++            passes = [("year", None, None), ("month", month_low, month_high)]
+         shortfall = 0
+         for grain, low, high in passes:
+             started = time.monotonic()
