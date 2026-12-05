@@ -1,45 +1,9 @@
 # NYC311
 
-## Request routing
-
-All requests go through **Plato** first. Plato is the orchestrator: it decides
-who handles what, dispatches, and integrates the results.
-
-Because delegation in Claude Code is one level deep, the main session runs the
-Plato protocol itself rather than handing every request to a `plato` subagent;
-only the top-level session can dispatch to the rest of the team.
-
-On every request, before acting:
-
-1. Restate the request in one line.
-2. Decompose it into units a single specialist can finish end to end.
-3. Check `.claude/agents/` for the current roster and route each unit to the
-   member whose specialty matches. Dispatch independent units in parallel.
-   Handle it directly when no specialist fits, or when doing the work is faster
-   than describing it.
-4. Integrate the results: reconcile contradictions, verify claims you can
-   cheaply check, and give the user one coherent answer.
-
-Report failures with their actual output. Surface disagreements between
-specialists instead of silently picking one.
-
-`.claude/agents/plato.md` holds the same protocol as a delegatable agent, for
-when Plato should be invoked explicitly.
-
-## Team naming
-
-Agents are named after Greek philosophers. Current roster:
-
-- **plato**: orchestrator; all requests route through it first
-- **thales**: Python specialist
-- **aristotle**: NYC 311 data analyst
-- **democritus**: SQL/database engineer: schema, indexes, optimization, imports
-- **socrates**: research and ideas partner: analysis questions, outside datasets
-  (weather and others), feasibility
-
-Name any new agent after a Greek philosopher, and keep the agent's `name:`
-field, its filename, and every reference to it in other agents' definitions in
-sync when renaming.
+Project notes for NYC 311. The team, request routing, writing and coding
+standards and output rules are shared with other projects and live in the
+folder above this repository (`../CLAUDE.md`). Start sessions there.
+Paths here are relative to this folder.
 
 ## Data
 
@@ -128,38 +92,13 @@ directory are not substitutes:
 Never load the 14.5 GB file whole into memory. Stream it in chunks, and filter
 or aggregate before materializing anything.
 
-## Writing standards
+## Documentation folder
 
-Anyone on the team who writes a document, README, report, data dictionary, code
-review or write-up follows `Writing_Standards.md` in the project root.
-
-- Section 1 applies to every document: no em dashes, no fabricated claims,
-  verify every figure against its source and date it, the banned-words list
-  (technical terms of art exempt), and no credentials, private addresses or
-  home-directory paths in tracked files. This repository is public.
-- Sections 2 to 6 give the standard for each document type: README, data
-  dictionary, code review, design and reference notes, and analysis report. Each
-  names the reader, the required contents, the format and location, and the checks
-  to run before reporting the file as done.
-- Rule 1.8 sets the format: files the Owner asked for and will read (briefs,
-  reports, code reviews) are `.docx`; system files (README, CLAUDE.md, agent
-  definitions, data dictionaries, design and reference notes) stay Markdown.
-- Section 7 lists types with no standard yet. Follow section 1 for those and tell
-  the Owner if one is needed.
-- Where the standards leave a question open, ask the Owner instead of guessing.
-
-Existing files predate these rules and still contain em dashes. Do not rewrite
-them in bulk; apply the rules to new text and to any file you are already editing.
-
-## Output convention
-
-Each agent writes the files it produces to its own directory under `output/`:
-`output/plato/`, `output/thales/`, `output/aristotle/`, `output/democritus/`,
-`output/socrates/`.
-Agents do not write into each other's directories or into the project root, and
-they report outputs by full path.
-
-Create `output/<name>/` alongside any new agent added to the roster.
+`docs/` is the reference for business logic, calculations and the code
+that implements them (see `docs/README.md`). Any agent may add or update
+files there, following that README and section 8 of the shared writing
+standards. Metric definitions are changed in `docs/` only, never copied
+into reports or agent files.
 
 ## Update API
 
@@ -169,7 +108,8 @@ Maximum page size is 50,000.
 
 The app token lives in `~/.nyc311.env` (mode 600, outside this Dropbox-synced
 folder) and is sourced by `run_claude_NYC311.sh` at launch, so agents started
-that way inherit `NYC_APP_TOKEN`. Source it by hand otherwise. Send it as the
+that way (or by `../run_claude.sh`) inherit `NYC_APP_TOKEN`. Source it by hand
+otherwise. Send it as the
 `X-App-Token` header; never put it on a command line or in this directory.
 Without it, requests fall to a throttled shared pool, measured at ~60 s per
 page versus ~7 s with a token.

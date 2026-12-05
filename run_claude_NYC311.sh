@@ -14,6 +14,11 @@ set -euo pipefail
 PROJECT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 ENV_FILE="$HOME/.nyc311.env"
 
+# The agent team lives in the parent folder: start there when it is present.
+if [[ -x "$PROJECT_DIR/../run_claude.sh" ]]; then
+  exec "$PROJECT_DIR/../run_claude.sh" "$@"
+fi
+
 cd "$PROJECT_DIR" || { echo "ERROR: cannot enter $PROJECT_DIR" >&2; exit 1; }
 
 # Socrata app token for the 311 update API. The file is mode 600 and lives in

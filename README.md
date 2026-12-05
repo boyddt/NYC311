@@ -55,7 +55,7 @@ which doubles as the project's operating manual for the agents.
 | `output/democritus/` | Schema DDL, index builds, lookup tables with foreign keys, verification SQL |
 | `output/plato/` | Design notes and the API-to-schema reference |
 | `db/q` | Thin client for ad hoc queries against the local database |
-| `.claude/agents/` | The agent definitions |
+| `../.claude/agents/` | The agent definitions (shared with other projects, not in this repository) |
 
 ## The team
 
@@ -69,6 +69,8 @@ results.
 - **Socrates** proposes questions worth asking and outside datasets to add, and
   checks each idea is feasible and sound before anyone builds it.
 - **Aristotle** analyses the data.
+- **Pythagoras** builds the Power BI models and DAX measures, and will own R
+  when it is introduced.
 
 Each agent writes its output to its own directory under `output/`.
 
