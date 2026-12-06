@@ -48,6 +48,10 @@ Server tuning applied 2026-08-25 in `/etc/mysql/mariadb.conf.d/50-server.cnf`:
 buffer pool 128 MB → 20 GB, log file 96 MB → 2 GB, io_capacity 200 → 2000,
 io_capacity_max 2000 → 4000. Full-table aggregate went from ~240 s to ~10 s.
 
+Before analyzing this data or proposing work on it, read `docs/analysis_notes.md`
+(column names, hazards, what the records measure). Before schema, load or tuning
+work, read `docs/database_notes.md`.
+
 ## Data currency
 
 **Verify coverage before any temporal analysis.** Twice now, this table has

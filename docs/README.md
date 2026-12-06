@@ -11,6 +11,8 @@ the Owner, the analysts and the agents.
 | `metrics/` | One file per metric: definition, formula, reasoning, edge cases |
 | `business_rules/` | Rules that apply across metrics, such as what counts as closed or how boroughs are handled |
 | `queries/` | The runnable `.sql` (or `.py`) that implements each metric |
+| `analysis_notes.md` | Column names, data hazards and research cautions |
+| `database_notes.md` | Tables, history, known defects and import notes |
 | `decisions.md` | Dated log of choices and the reason for each |
 
 ## Rules
